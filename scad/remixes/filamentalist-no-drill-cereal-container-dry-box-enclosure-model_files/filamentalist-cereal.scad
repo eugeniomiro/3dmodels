@@ -41,6 +41,8 @@ include <BOSL2/screws.scad>
 include <BOSL2/std.scad>
 include <BOSL2/fnliterals.scad>
 
+module slot(units, holes, orient, spin){
+}
 module hole_nub(r=5, w=10, depth=1.5, lm=5, opening=RIGHT, nut=false){
 	$fn=100;
 	ymove(w/2) difference(){

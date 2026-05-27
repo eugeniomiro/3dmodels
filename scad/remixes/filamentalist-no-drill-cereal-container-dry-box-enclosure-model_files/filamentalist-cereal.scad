@@ -35,8 +35,8 @@ back_holes = true;
 hygro_stand_type = "round"; // [round, rectangle]
 
 
-include <bosl2-parts/tslot.scad>
-include <bosl2-parts/multiconnect.scad>
+// include <bosl2-parts/tslot.scad>
+// include <bosl2-parts/multiconnect.scad>
 include <BOSL2/screws.scad>
 include <BOSL2/std.scad>
 include <BOSL2/fnliterals.scad>

@@ -408,11 +408,11 @@ module multiconnect_mount(opengrid){
 		difference(){
 			union(){
 				move([xoff,0,zoff]) scale(sf) slot(units=2, holes=false, orient=RIGHT, spin=-90);
-				move([xoff+5.75, 0 , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90, );
+				move([xoff+5.75, 0 , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90 );
 				move([xoff,-spacing, zoff]) scale(sf) slot(units=2, holes=false, orient=RIGHT, spin=-90);
-				move([xoff+5.75, -spacing , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90, );
+				move([xoff+5.75, -spacing , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90 );
 				move([xoff,spacing, zoff]) scale(sf) slot(units=2, holes=false, orient=RIGHT, spin=-90);
-				move([xoff+5.75, spacing , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90, );
+				move([xoff+5.75, spacing , 0]) wedge([sf*15.3, 7.0, 28.0], anchor=BOTTOM, spin=-90 );
 			}
 			cuboid([200,200,200], anchor=TOP);
 		}

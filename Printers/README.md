@@ -1,6 +1,6 @@
 # Printers
 
-Mis impresoras hasta el día de hoy fueron tres. A continuación la lista en orden de aparición:
+Mis impresoras hasta el día de hoy han sido cuatro. A continuación la lista en orden de aparición:
 
 * [Artillery Hornet](Hornet/README.md)
 * [Artillery Sidewinder X2](SWX2/README.md)

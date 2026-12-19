@@ -16,12 +16,12 @@ module xz_block(side) {
     rotate([0, 0, 180]) {
         translate([0,0,block_b_z_offset])
             color("blue")
-                import("xz_block_left_b.stl", center=true);
+                import("models/xz_block_left_b.stl", center=true);
 
 /*        color("red")
             translate([0, 0, block_spacing])
                 rotate([180, 0, 0])
-                    import("xz_block_left_a.stl", center=true);
+                    import("models/xz_block_left_a.stl", center=true);
 */    }
 }
     

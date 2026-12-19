@@ -14,10 +14,10 @@ module xz_block_b(side) {
             import("models/xz_block_left_b.stl", center=true);
 }
 
-module xz_block(side) {
+module xz_block(side, colors=["red", "blue"]) {
     rotate([0, 0, 180]) {
-        xz_block_a(side);
-        xz_block_b(side);
+        xz_block_a(side, colors[0]);
+        xz_block_b(side, colors[1]);
     }
 }
 

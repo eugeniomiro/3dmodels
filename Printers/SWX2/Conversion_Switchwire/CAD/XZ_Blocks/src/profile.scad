@@ -1,5 +1,3 @@
-include <parameters.scad>
-
 module profile(profile_size, length) {
     rotate([0, -90, 0])
         linear_extrude(length, center=true) {

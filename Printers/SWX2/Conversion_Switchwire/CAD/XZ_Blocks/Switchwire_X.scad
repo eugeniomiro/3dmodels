@@ -1,5 +1,6 @@
 include <src/parameters.scad>
-include <src/profile.scad>
+use <src/profile.scad>
+use <src/rail.scad>
 
 module xz_block_a(side) {
     color("red")
@@ -20,16 +21,6 @@ module xz_block(side) {
     }
 }
 
-module rail() {
-    color("grey")
-    translate([
-            profile_x,
-            profile_y,
-            rail_z
-        ])
-        cube([rail_length, rail_width, rail_height], center=true);
-}
-
 //intersection() 
 {
     translate([profile_x, profile_y, profile_z]) {
@@ -38,7 +29,9 @@ module rail() {
     difference()
     {
         xz_block();
-        rail();
+        translate([profile_x, profile_y, rail_z]) {
+            rail(rail_length, rail_width, rail_height);
+        }
     }
 }
 

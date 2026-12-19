@@ -12,17 +12,23 @@ profile_z      = 7.375;
 profile_x      = (block_length_a - profile_length ) / 2 - 6.078508;
 block_b_z_offset = -0.1;
 
+module xz_block_a(side) {
+    color("red")
+        translate([0, 0, block_spacing])
+            rotate([180, 0, 0])
+                import("models/xz_block_left_a.stl", center=true);
+}
+module xz_block_b(side) {
+    translate([0,0,block_b_z_offset])
+        color("blue")
+            import("models/xz_block_left_b.stl", center=true);
+}
+
 module xz_block(side) {
     rotate([0, 0, 180]) {
-        translate([0,0,block_b_z_offset])
-            color("blue")
-                import("models/xz_block_left_b.stl", center=true);
-
-/*        color("red")
-            translate([0, 0, block_spacing])
-                rotate([180, 0, 0])
-                    import("models/xz_block_left_a.stl", center=true);
-*/    }
+        xz_block_a(side);
+        xz_block_b(side);
+    }
 }
     
 module profile2020() {

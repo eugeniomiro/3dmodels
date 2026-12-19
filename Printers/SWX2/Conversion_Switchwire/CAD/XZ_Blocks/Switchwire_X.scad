@@ -32,7 +32,9 @@ module rail() {
 
 //intersection() 
 {
-    profile(profile_side, profile_length);
+    translate([profile_x, profile_y, profile_z]) {
+        profile(profile_side, profile_length);
+    }
     difference()
     {
         xz_block();

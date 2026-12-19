@@ -1,14 +1,6 @@
 include <parameters.scad>
 
 module profile(profile_size, length) {
-
-    profile = [length, profile_size, profile_size];
-    translate([
-            profile_x,
-            profile_y,
-            profile_z
-        ])
-
     rotate([0, -90, 0])
         linear_extrude(length, center=true) {
             profile_section(profile_size);

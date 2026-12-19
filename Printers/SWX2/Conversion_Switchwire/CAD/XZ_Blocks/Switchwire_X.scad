@@ -2,22 +2,24 @@ include <src/parameters.scad>
 use <src/profile.scad>
 use <src/rail.scad>
 
-module xz_block_a(side) {
-    color("red")
+module xz_block_a(side, part_color="red") {
+    color(part_color)
         translate([0, 0, block_spacing])
             rotate([180, 0, 0])
                 import("models/xz_block_left_a.stl", center=true);
 }
-module xz_block_b(side) {
+module xz_block_b(side, part_color="blue") {
     translate([0, 0, block_b_z_offset])
-        color("blue")
+        color(part_color)
             import("models/xz_block_left_b.stl", center=true);
 }
 
 module xz_block(side, colors=["red", "blue"]) {
+    A = 0;
+    B = 1;
     rotate([0, 0, 180]) {
-        xz_block_a(side, colors[0]);
-        xz_block_b(side, colors[1]);
+        xz_block_a(side, colors[A]);
+        xz_block_b(side, colors[B]);
     }
 }
 

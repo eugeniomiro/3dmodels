@@ -32,14 +32,14 @@ module xz_block(side, colors=["red", "blue"]) {
     translate([profile_x, profile_y, profile_z]) {
         profile(profile_side, profile_length);
     }
-    difference()
-    {
-        xz_block(){
-            #sphere(r=10);
-        }
-        translate([profile_x, profile_y, rail_z]) {
-            rail(rail_length, rail_width, rail_height);
-        }
+    xz_block(){
+        rotate([0, 0, 180])
+            translate([profile_x, profile_y, rail_z]) {
+                rail(rail_length, rail_width, rail_height);
+            }
+    }
+    translate([profile_x, profile_y, rail_z]) {
+        rail(rail_length, rail_width, rail_height);
     }
 }
 

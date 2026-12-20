@@ -62,7 +62,7 @@ El trabajo actual se centra en el estudio y adaptación mecánica, especialmente
 - Diseño paramétrico y ensamblajes en **OpenSCAD**.
 - Inspección y medición de geometría original **STEP** en **FreeCAD**.
 - Refactors incrementales, pruebas geométricas y decisiones documentadas en Git.
-- Estudio técnico: [`Conversion_Switchwire/CAD/XZ_Blocks/Switchwire_XZ_Design_Study.md`](Conversion_Switchwire/CAD/XZ_Blocks/Switchwire_XZ_Design_Study.md).
+- [Estudio técnico:](Conversion_Switchwire/CAD/XZ_Blocks/references/Switchwire_XZ_Design_Study.md).
 
 **Importante:** el diseño mecánico aún está en estudio. No se debe asumir que las piezas actuales están listas para fabricación o montaje definitivo. La electrónica, cableado y cerramiento de la nueva máquina quedan por definir.
 

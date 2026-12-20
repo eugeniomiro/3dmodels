@@ -9,9 +9,12 @@ module xz_block_a(side, part_color="red") {
                 import("models/xz_block_left_a.stl", center=true);
 }
 module xz_block_b(side, part_color="blue") {
-    translate([0, 0, block_b_z_offset])
+    difference() {
         color(part_color)
-            import("models/xz_block_left_b.stl", center=true);
+            translate([0, 0, block_b_z_offset])
+                import("models/xz_block_left_b.stl", center=true);
+        children();
+    }
 }
 
 module xz_block(side, colors=["red", "blue"]) {
@@ -19,7 +22,8 @@ module xz_block(side, colors=["red", "blue"]) {
     B = 1;
     rotate([0, 0, 180]) {
         xz_block_a(side, colors[A]);
-        xz_block_b(side, colors[B]);
+        xz_block_b(side, colors[B])
+            children();
     }
 }
 
@@ -30,7 +34,9 @@ module xz_block(side, colors=["red", "blue"]) {
     }
     difference()
     {
-        xz_block();
+        xz_block(){
+            #sphere(r=10);
+        }
         translate([profile_x, profile_y, rail_z]) {
             rail(rail_length, rail_width, rail_height);
         }

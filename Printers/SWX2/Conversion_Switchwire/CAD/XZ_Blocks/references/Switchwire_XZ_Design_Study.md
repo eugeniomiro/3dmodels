@@ -153,3 +153,43 @@ Las capturas muestran el conjunto con los colores esperados y la consola de Open
 Seguimos con *pair programming* y experimentos pequeños: **una hipótesis, un cambio, una comprobación, un commit**. El repositorio `3dmodels` también contiene configuraciones de impresoras como submódulos, una posible base futura para trazabilidad y automatización; **no es una tarea implementada**. Documentar por qué se tomó cada decisión, no solamente qué comando se ejecutó.
 
 **Recordatorio:** las decisiones de arquitectura son más maduras que el diseño mecánico de B. No confundir un render exitoso con una pieza lista para imprimir y montar.
+
+## 2026-12-20 - Modificación para injectar una geometría en XZ Block B
+
+1. Decisión arquitectónica
+
+    Los módulos reciben geometría de modificación mediante children().
+
+* xz_block_b() realiza la sustracción.
+* xz_block() transmite el volumen.
+* El llamador define su geometría y posición.
+* Ninguno de los dos módulos necesita conocer el riel.
+
+2. Convención de coordenadas
+
+    El llamador debe entregar el volumen de corte expresado en las coordenadas locales adecuadas.
+    
+    La compensación de la rotación de 180° queda fuera de B.
+
+3. Experimentos validados
+
+* Esfera: confirmó que solamente B recibe la modificación.
+* Riel como volumen de corte: confirmó que podemos utilizar una geometría real.
+* Recuperación de la orientación original de las piezas.
+* Commit 652a544: experimento con esfera.
+* Commit ccd2733: utilización del riel como volumen de corte.
+
+4. Resultado de la intersección
+
+    Tu última captura es especialmente interesante.
+    
+    Al comentar A y utilizar intersection(), aislaste una pequeña región de material.
+    
+    Eso confirma que el volumen de corte intersecta B, pero todavía no demuestra que la modificación sea mecánicamente adecuada.
+
+5. Preguntas abiertas
+
+* ¿Cuánto material debe retirarse realmente?
+* ¿Qué holgura necesita el alojamiento?
+* ¿Se conserva suficiente material alrededor de los agujeros?
+* ¿Cómo adaptaremos el mismo mecanismo al bloque derecho?
